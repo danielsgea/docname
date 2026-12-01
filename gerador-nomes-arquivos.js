@@ -83,18 +83,18 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       grupo: 'Documentos de Obras (OBR — Padrão P6)',
       tipos: [
+        { sigla: 'ADT_OBR', nome: 'Termo aditivo de obra (ADT)', padrao: 'P6', tipoObra: 'ADT', seqTipo: 'num', dataCompleta: true },
         { sigla: 'ART_OBR', nome: 'ART ou RRT da obra (ART)', padrao: 'P6', tipoObra: 'ART', seqTipo: 'num', dataCompleta: true },
         { sigla: 'BMD_OBR', nome: 'Boletim de medição de obra (BMD)', padrao: 'P6', tipoObra: 'BMD', seqTipo: 'num', dataCompleta: true },
         { sigla: 'CRN_OBR', nome: 'Cronograma físico-financeiro (CRN)', padrao: 'P6', tipoObra: 'CRN', seqTipo: 'omitido', permiteRev: true, dataCompleta: true },
         { sigla: 'DIO_OBR', nome: 'Diário de obra (DIO)', padrao: 'P6', tipoObra: 'DIO', seqTipo: 'data', dataCompleta: true },
-        { sigla: 'VIS_OBR', nome: 'Laudo ou vistoria de obra (VIS)', padrao: 'P6', tipoObra: 'VIS', seqTipo: 'data', dataCompleta: true },
         { sigla: 'MOB_OBR', nome: 'Monitoramento de obras (MOB)', padrao: 'P6', tipoObra: 'MOB', seqTipo: 'data', dataCompleta: true },
         { sigla: 'NOT_OBR', nome: 'Notificação à contratada (NOT)', padrao: 'P6', tipoObra: 'NOT', seqTipo: 'num', dataCompleta: true },
         { sigla: 'ORD_OBR', nome: 'Ordem de serviço de obra (ORD)', padrao: 'P6', tipoObra: 'ORD', seqTipo: 'num', dataCompleta: true },
         { sigla: 'RFT_OBR', nome: 'Relatório fotográfico (RFT)', padrao: 'P6', tipoObra: 'RFT', seqTipo: 'data', dataCompleta: true },
-        { sigla: 'ADT_OBR', nome: 'Termo aditivo de obra (ADT)', padrao: 'P6', tipoObra: 'ADT', seqTipo: 'num', dataCompleta: true },
         { sigla: 'TRD_OBR', nome: 'Termo de recebimento definitivo (TRD)', padrao: 'P6', tipoObra: 'TRD', seqTipo: 'omitido', dataCompleta: true },
-        { sigla: 'TRP_OBR', nome: 'Termo de recebimento provisório (TRP)', padrao: 'P6', tipoObra: 'TRP', seqTipo: 'omitido', dataCompleta: true }
+        { sigla: 'TRP_OBR', nome: 'Termo de recebimento provisório (TRP)', padrao: 'P6', tipoObra: 'TRP', seqTipo: 'omitido', dataCompleta: true },
+        { sigla: 'VIS_OBR', nome: 'Laudo ou vistoria de obra (VIS)', padrao: 'P6', tipoObra: 'VIS', seqTipo: 'data', dataCompleta: true }
       ]
     },
     {
@@ -137,6 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       grupo: 'Licitações e Contratos (LIC)',
       tipos: [
+        { sigla: 'ADT_LIC', nome: 'Termo aditivo de contrato (ADT)', padrao: 'P1', areaPadrao: 'LIC', dataCompleta: true },
         { sigla: 'APT', nome: 'Apostilamento (APT)', padrao: 'P1', areaPadrao: 'LIC', dataCompleta: true },
         { sigla: 'ARP', nome: 'Ata de registro de preços (ARP)', padrao: 'P1', areaPadrao: 'LIC', dataCompleta: true },
         { sigla: 'CTR', nome: 'Contrato (CTR)', padrao: 'P1', areaPadrao: 'LIC', dataCompleta: true },
@@ -145,7 +146,6 @@ document.addEventListener('DOMContentLoaded', () => {
         { sigla: 'MRS', nome: 'Mapa de riscos (MRS)', padrao: 'P1', areaPadrao: 'LIC', dataCompleta: true },
         { sigla: 'PPR', nome: 'Pesquisa de preços (PPR)', padrao: 'P3', areaPadrao: 'LIC', dataCompleta: true },
         { sigla: 'SLC', nome: 'Solicitação de licitação ou contratação (SLC)', padrao: 'P1', areaPadrao: 'LIC', dataCompleta: true },
-        { sigla: 'ADT_LIC', nome: 'Termo aditivo de contrato (ADT)', padrao: 'P1', areaPadrao: 'LIC', dataCompleta: true },
         { sigla: 'TRF', nome: 'Termo de referência (TRF)', padrao: 'P1', areaPadrao: 'LIC', dataCompleta: true }
       ]
     },
@@ -218,35 +218,35 @@ document.addEventListener('DOMContentLoaded', () => {
   const INFO_PADROES = {
     P1: {
       nome: 'P1 — Documento numerado da Secretaria',
-      estrutura: 'ÁREA-TIPO-AAAA-NNN-RESP-assunto.ext'
+      estrutura: 'ÁREA-TIPO-AAAA-NNN-RESP-assunto'
     },
     P2: {
       nome: 'P2 — Documento recebido de fora (numeração do remetente)',
-      estrutura: 'ÁREA-TIPO-AAAA-NNN-REC-remetente-assunto.ext'
+      estrutura: 'ÁREA-TIPO-AAAA-NNN-REC-remetente-assunto'
     },
     P3: {
       nome: 'P3 — Documento sem número oficial',
-      estrutura: 'ÁREA-TIPO-AAAA-RESP-assunto.ext'
+      estrutura: 'ÁREA-TIPO-AAAA-RESP-assunto'
     },
     P4: {
       nome: 'P4 — Ato normativo',
-      estrutura: 'NRM-TIPO-AAAA-NNNN-assunto.ext'
+      estrutura: 'NRM-TIPO-AAAA-NNNN-assunto'
     },
     P5: {
       nome: 'P5 — Demanda de órgão de controle e sua resposta',
-      estrutura: 'CTL-ÓRGÃO-AAAA-NNN-[REC|RSP]-assunto.ext'
+      estrutura: 'CTL-ÓRGÃO-AAAA-NNN-[REC|RSP]-assunto'
     },
     P6: {
       nome: 'P6 — Documento de obra',
-      estrutura: 'OBR-AAAA-[NNN]-TIPO-SEQ-assunto.ext'
+      estrutura: 'OBR-AAAA-[NNN]-TIPO-[SEQ]-DDMMAAAA-assunto[-Rnn]'
     },
     P7: {
       nome: 'P7 — Documento de projeto de engenharia',
-      estrutura: 'PRJ-AAAA-[NNN]-FASE-TIPO-DISC-assunto-Rnn.ext'
+      estrutura: 'PRJ-AAAA-[NNN]-FASE-TIPO-DISC-assunto-Rnn'
     },
     P8: {
       nome: 'P8 — Modelo (arquivo em branco para reuso)',
-      estrutura: 'MOD-TIPO-assunto-Vnn.ext'
+      estrutura: 'MOD-TIPO-assunto-Vnn'
     }
   };
 
@@ -451,8 +451,9 @@ document.addEventListener('DOMContentLoaded', () => {
     return /^\d{4}$/.test(String(valor || '').trim());
   }
 
-  function numeroValido(valor) {
-    return /^\d+$/.test(String(valor || '').trim());
+  function numeroValido(valor, maxDigitos) {
+    const texto = String(valor || '').trim();
+    return /^\d+$/.test(texto) && texto.length <= maxDigitos;
   }
 
   async function copiarTexto(texto) {
@@ -514,6 +515,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Badges do Padrão
     if (elBadge) elBadge.textContent = padrao;
     if (elDesc) elDesc.textContent = INFO_PADROES[padrao] ? INFO_PADROES[padrao].nome : '';
+    if (elNum) elNum.maxLength = padrao === 'P4' ? 4 : 3;
+    if (elSeq) elSeq.maxLength = 2;
+    if (elRev) elRev.maxLength = 2;
+    if (elVers) elVers.maxLength = 2;
 
     // Modificadores (Checkboxes)
     const permiteRecebido = ['P1', 'P2'].includes(meta.padrao) && !elModelo.checked;
@@ -671,13 +676,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // =======================================================================
 
     if (padrao === 'P1') {
-      // ÁREA-TIPO-AAAA-NNN-RESP-assunto.ext
+      // ÁREA-TIPO-AAAA-NNN-RESP-assunto
       const area = (elArea && elArea.value) ? elArea.value : 'ADM';
       const tipo = meta.sigla.replace(/_[A-Z]+/g, '');
-      const num = elNum && numeroValido(elNum.value) ? zeroEsquerda(elNum.value, 3) : '';
+      const num = elNum && numeroValido(elNum.value, 3) ? zeroEsquerda(elNum.value, 3) : '';
       const dataDoc = meta.dataCompleta ? dataCompleta : anoDoc;
       if (!num) {
-        avisos.push('Informe o número oficial do documento.');
+        avisos.push(elNum && elNum.value.trim()
+          ? 'O número oficial deve conter no máximo 3 dígitos.'
+          : 'Informe o número oficial do documento.');
         temErroObrigatorio = true;
       }
       if (!anoDoc) {
@@ -688,17 +695,19 @@ document.addEventListener('DOMContentLoaded', () => {
         partes.push(area, tipo, dataDoc, num, respFinal, assuntoTexto);
       }
       if (elPadrao) elPadrao.textContent = meta.dataCompleta
-        ? 'ÁREA-TIPO-DDMMAAAA-NNN-RESP-assunto.ext'
-        : 'ÁREA-TIPO-AAAA-NNN-RESP-assunto.ext';
+        ? 'ÁREA-TIPO-DDMMAAAA-NNN-RESP-assunto'
+        : 'ÁREA-TIPO-AAAA-NNN-RESP-assunto';
 
     } else if (padrao === 'P2') {
-      // ÁREA-TIPO-AAAA-NNN-REC-remetente-assunto.ext
+      // ÁREA-TIPO-AAAA-NNN-REC-remetente-assunto
       const area = (elArea && elArea.value) ? elArea.value : 'ADM';
       const tipo = meta.sigla.replace(/_[A-Z]+/g, '');
-      const num = elNum && numeroValido(elNum.value) ? zeroEsquerda(elNum.value, 3) : '';
+      const num = elNum && numeroValido(elNum.value, 3) ? zeroEsquerda(elNum.value, 3) : '';
       const dataDoc = meta.dataCompleta ? dataCompleta : anoDoc;
       if (!num) {
-        avisos.push('Informe o número oficial do documento.');
+        avisos.push(elNum && elNum.value.trim()
+          ? 'O número oficial deve conter no máximo 3 dígitos.'
+          : 'Informe o número oficial do documento.');
         temErroObrigatorio = true;
       }
       if (!anoDoc) {
@@ -717,11 +726,11 @@ document.addEventListener('DOMContentLoaded', () => {
         partes.push(area, tipo, dataDoc, num, 'REC', remetente, assuntoTexto);
       }
       if (elPadrao) elPadrao.textContent = meta.dataCompleta
-        ? 'ÁREA-TIPO-DDMMAAAA-NNN-REC-remetente-assunto.ext'
-        : 'ÁREA-TIPO-AAAA-NNN-REC-remetente-assunto.ext';
+        ? 'ÁREA-TIPO-DDMMAAAA-NNN-REC-remetente-assunto'
+        : 'ÁREA-TIPO-AAAA-NNN-REC-remetente-assunto';
 
     } else if (padrao === 'P3') {
-      // ÁREA-TIPO-AAAA-RESP-assunto.ext (ou DDMMAAAA se dia importa)
+      // ÁREA-TIPO-AAAA-RESP-assunto (ou DDMMAAAA se dia importa)
       const area = (elArea && elArea.value) ? elArea.value : 'ADM';
       const tipo = meta.sigla.replace(/_[A-Z]+/g, '');
       const dataDoc = meta.dataCompleta ? dataCompleta : anoDoc;
@@ -733,7 +742,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // P3 com revisão
       if (elUsaRev && elUsaRev.checked) {
-        if (elRev && numeroValido(elRev.value)) {
+        if (elRev && numeroValido(elRev.value, 2)) {
           const r = zeroEsquerda(elRev.value, 2);
           if (partes.length) partes[partes.length - 1] = `${assuntoTexto}-R${r}`;
         } else {
@@ -743,17 +752,19 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (elPadrao) {
         elPadrao.textContent = meta.dataCompleta
-          ? 'ÁREA-TIPO-DDMMAAAA-RESP-assunto[-Rnn].ext'
-          : 'ÁREA-TIPO-AAAA-RESP-assunto[-Rnn].ext';
+          ? 'ÁREA-TIPO-DDMMAAAA-RESP-assunto[-Rnn]'
+          : 'ÁREA-TIPO-AAAA-RESP-assunto[-Rnn]';
       }
 
     } else if (padrao === 'P4') {
-      // NRM-TIPO-AAAA-NNNN-assunto.ext (4 dígitos no número)
+      // NRM-TIPO-AAAA-NNNN-assunto (4 dígitos no número)
       const tipo = meta.sigla;
-      const num = elNum && numeroValido(elNum.value) ? zeroEsquerda(elNum.value, 4) : '';
+      const num = elNum && numeroValido(elNum.value, 4) ? zeroEsquerda(elNum.value, 4) : '';
       const dataDoc = meta.dataCompleta ? dataCompleta : anoDoc;
       if (!num) {
-        avisos.push('Informe o número do ato normativo.');
+        avisos.push(elNum && elNum.value.trim()
+          ? 'O número do ato normativo deve conter no máximo 4 dígitos.'
+          : 'Informe o número do ato normativo.');
         temErroObrigatorio = true;
       }
       if (!anoDoc) {
@@ -762,17 +773,19 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (tipo && dataDoc && num) partes.push('NRM', tipo, dataDoc, num, assuntoTexto);
       if (elPadrao) elPadrao.textContent = meta.dataCompleta
-        ? 'NRM-TIPO-DDMMAAAA-NNNN-assunto.ext'
-        : 'NRM-TIPO-AAAA-NNNN-assunto.ext';
+        ? 'NRM-TIPO-DDMMAAAA-NNNN-assunto'
+        : 'NRM-TIPO-AAAA-NNNN-assunto';
 
     } else if (padrao === 'P5') {
-      // CTL-ÓRGÃO-AAAA-NNN-[REC|RSP]-assunto.ext
+      // CTL-ÓRGÃO-AAAA-NNN-[REC|RSP]-assunto
       const orgao = (elOrgao && elOrgao.value) ? elOrgao.value : 'MPE';
-      const num = elNum && numeroValido(elNum.value) ? zeroEsquerda(elNum.value, 3) : '';
+      const num = elNum && numeroValido(elNum.value, 3) ? zeroEsquerda(elNum.value, 3) : '';
       const sentido = (elSentido && elSentido.value) ? elSentido.value : 'REC';
       const dataDoc = meta.dataCompleta ? dataCompleta : anoDoc;
       if (!num) {
-        avisos.push('Informe o número da demanda oficial.');
+        avisos.push(elNum && elNum.value.trim()
+          ? 'O número da demanda deve conter no máximo 3 dígitos.'
+          : 'Informe o número da demanda oficial.');
         temErroObrigatorio = true;
       }
       if (!anoDoc) {
@@ -781,11 +794,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (orgao && dataDoc && num) partes.push('CTL', orgao, dataDoc, num, sentido, assuntoTexto);
       if (elPadrao) elPadrao.textContent = meta.dataCompleta
-        ? `CTL-ÓRGÃO-DDMMAAAA-NNN-${sentido}-assunto.ext`
-        : `CTL-ÓRGÃO-AAAA-NNN-${sentido}-assunto.ext`;
+        ? `CTL-ÓRGÃO-DDMMAAAA-NNN-${sentido}-assunto`
+        : `CTL-ÓRGÃO-AAAA-NNN-${sentido}-assunto`;
 
     } else if (padrao === 'P6') {
-      // OBR-AAAA-[NNN]-TIPO-SEQ-assunto.ext
+      // OBR-AAAA-[NNN]-TIPO-SEQ-assunto
       const anoObra = elCodAno && anoValido(elCodAno.value) ? elCodAno.value.trim() : '';
       const codigoObraInformado = Boolean(elCodSeq && elCodSeq.value.trim());
       const seqObra = codigoObraInformado && /^\d{1,3}$/.test(elCodSeq.value.trim())
@@ -794,9 +807,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const tipoObra = meta.tipoObra || 'BMD';
       let seqVal = '';
       if (meta.seqTipo === 'num') {
-        seqVal = elSeq && numeroValido(elSeq.value) ? zeroEsquerda(elSeq.value, 2) : '';
+        seqVal = elSeq && numeroValido(elSeq.value, 2) ? zeroEsquerda(elSeq.value, 2) : '';
         if (!seqVal) {
-          avisos.push('Informe o sequencial dentro da obra.');
+          avisos.push(elSeq && elSeq.value.trim()
+            ? 'O sequencial na obra deve conter no máximo 2 dígitos.'
+            : 'Informe o sequencial dentro da obra.');
           temErroObrigatorio = true;
         }
       }
@@ -812,7 +827,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Revisão para CRN ou sob demanda
       const revisaoObrigatoria = meta.tipoObra === 'CRN' || (elUsaRev && elUsaRev.checked);
-      const revisaoObra = revisaoObrigatoria && elRev && numeroValido(elRev.value)
+      const revisaoObra = revisaoObrigatoria && elRev && numeroValido(elRev.value, 2)
         ? zeroEsquerda(elRev.value, 2)
         : '';
       if (revisaoObrigatoria && !revisaoObra) {
@@ -833,13 +848,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (elPadrao) {
-        elPadrao.textContent = meta.dataCompleta
-          ? 'OBR-AAAA-[NNN]-TIPO-[SEQ]-DDMMAAAA-assunto[-Rnn].ext'
-          : 'OBR-AAAA-[NNN]-TIPO-SEQ-assunto[-Rnn].ext';
+        const sequencialNoPadrao = meta.seqTipo === 'num' ? '-SEQ' : '';
+        const dataNoPadrao = meta.dataCompleta || meta.seqTipo === 'data' ? '-DDMMAAAA' : '';
+        const revisaoNoPadrao = meta.tipoObra === 'CRN' ? '-Rnn' : '[-Rnn]';
+        elPadrao.textContent = `OBR-AAAA-[NNN]-${tipoObra}${sequencialNoPadrao}${dataNoPadrao}-assunto${revisaoNoPadrao}`;
       }
 
     } else if (padrao === 'P7') {
-      // PRJ-AAAA-[NNN]-FASE-TIPO-DISC-assunto-Rnn.ext
+      // PRJ-AAAA-[NNN]-FASE-TIPO-DISC-assunto-Rnn
       const anoPrj = elCodAno && anoValido(elCodAno.value) ? elCodAno.value.trim() : '';
       const codigoProjetoInformado = Boolean(elCodSeq && elCodSeq.value.trim());
       const seqPrj = codigoProjetoInformado && /^\d{1,3}$/.test(elCodSeq.value.trim())
@@ -848,7 +864,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const fase = (elFase && elFase.value) ? elFase.value : 'EPR';
       const tipoPrj = meta.tipoPrj || 'PRA';
       const disc = (elDisc && elDisc.value) ? elDisc.value : 'ARQ';
-      const r = elRev && numeroValido(elRev.value) ? zeroEsquerda(elRev.value, 2) : '';
+      const r = elRev && numeroValido(elRev.value, 2) ? zeroEsquerda(elRev.value, 2) : '';
 
       if (!anoPrj) {
         avisos.push('Informe o ano do código do projeto.');
@@ -868,18 +884,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (seqPrj) partes.push(seqPrj);
         partes.push(fase, tipoPrj, disc, `${assuntoTexto}-R${r}`);
       }
-      if (elPadrao) elPadrao.textContent = 'PRJ-AAAA-[NNN]-FASE-TIPO-DISC-assunto-Rnn.ext';
+      if (elPadrao) elPadrao.textContent = 'PRJ-AAAA-[NNN]-FASE-TIPO-DISC-assunto-Rnn';
 
     } else if (padrao === 'P8') {
-      // MOD-TIPO-assunto-Vnn.ext
+      // MOD-TIPO-assunto-Vnn
       const tipoReal = meta.sigla.replace(/_[A-Z]+/g, '');
-      const v = elVers && numeroValido(elVers.value) ? zeroEsquerda(elVers.value, 2) : '';
+      const v = elVers && numeroValido(elVers.value, 2) ? zeroEsquerda(elVers.value, 2) : '';
       if (!v) {
         avisos.push('Informe a versão do modelo (começa em V01).');
         temErroObrigatorio = true;
       }
       if (tipoReal && v) partes.push('MOD', tipoReal, `${assuntoTexto}-V${v}`);
-      if (elPadrao) elPadrao.textContent = 'MOD-TIPO-assunto-Vnn.ext';
+      if (elPadrao) elPadrao.textContent = 'MOD-TIPO-assunto-Vnn';
     }
 
     const nomeBase = partes.join('-');
