@@ -238,11 +238,11 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     P6: {
       nome: 'P6 — Documento de obra',
-      estrutura: 'OBR-AAAA-[NNN]-TIPO-[SEQ]-[DDMMAAAA]-assunto[-Rnn]'
+      estrutura: 'OBR-AAAA-[NNNN]-TIPO-[SEQ]-[DDMMAAAA]-assunto[-Rnn]'
     },
     P7: {
       nome: 'P7 — Documento de projeto de engenharia',
-      estrutura: 'PRJ-AAAA-[NNN]-FASE-TIPO-DISC-assunto-Rnn'
+      estrutura: 'PRJ-AAAA-[NNNN]-FASE-TIPO-DISC-assunto-Rnn'
     },
     P8: {
       nome: 'P8 — Modelo (arquivo em branco para reuso)',
@@ -534,7 +534,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (subIdent) subIdent.style.display = ['P1', 'P2', 'P3', 'P4', 'P5'].includes(padrao) ? 'block' : 'none';
     if (wArea) wArea.style.display = ['P1', 'P2', 'P3'].includes(padrao) ? 'block' : 'none';
     const exigeData = exigeDataDocumento(padrao, meta);
-    if (wData) wData.style.display = exigeData && meta.formatoData === 'DDMMAAAA' ? 'block' : 'none';
+    const dataCompletaVisivel = exigeData && meta.formatoData === 'DDMMAAAA';
+    if (wData) wData.style.display = dataCompletaVisivel ? 'block' : 'none';
+    if (dataCompletaVisivel && elData && !elData.value) {
+      const hoje = new Date();
+      elData.value = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`;
+    }
     if (wAnoDoc) wAnoDoc.style.display = exigeData && meta.formatoData === 'AAAA' ? 'block' : 'none';
 
     if (wNum) wNum.style.display = ['P1', 'P2', 'P4', 'P5'].includes(padrao) ? 'block' : 'none';
@@ -795,11 +800,11 @@ document.addEventListener('DOMContentLoaded', () => {
         : `CTL-ÓRGÃO-AAAA-NNN-${sentido}-assunto`;
 
     } else if (padrao === 'P6') {
-      // OBR-AAAA-[NNN]-TIPO-SEQ-assunto
+      // OBR-AAAA-[NNNN]-TIPO-SEQ-assunto
       const anoObra = elCodAno && anoValido(elCodAno.value) ? elCodAno.value.trim() : '';
       const codigoObraInformado = Boolean(elCodSeq && elCodSeq.value.trim());
-      const seqObra = codigoObraInformado && /^\d{1,3}$/.test(elCodSeq.value.trim())
-        ? zeroEsquerda(elCodSeq.value, 3)
+      const seqObra = codigoObraInformado && /^\d{1,4}$/.test(elCodSeq.value.trim())
+        ? zeroEsquerda(elCodSeq.value, 4)
         : '';
       const tipoObra = meta.tipoObra || 'BMD';
       let seqVal = '';
@@ -818,7 +823,7 @@ document.addEventListener('DOMContentLoaded', () => {
         temErroObrigatorio = true;
       }
       if (codigoObraInformado && !seqObra) {
-        avisos.push('O código da obra deve conter de 1 a 3 dígitos.');
+        avisos.push('O código da obra deve conter de 1 a 4 dígitos.');
         temErroObrigatorio = true;
       }
 
@@ -848,15 +853,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const sequencialNoPadrao = meta.seqTipo === 'num' ? '-SEQ' : '';
         const dataNoPadrao = meta.formatoData === 'DDMMAAAA' ? '-DDMMAAAA' : '';
         const revisaoNoPadrao = meta.tipoObra === 'CRN' ? '-Rnn' : '[-Rnn]';
-        elPadrao.textContent = `OBR-AAAA-[NNN]-${tipoObra}${sequencialNoPadrao}${dataNoPadrao}-assunto${revisaoNoPadrao}`;
+        elPadrao.textContent = `OBR-AAAA-[NNNN]-${tipoObra}${sequencialNoPadrao}${dataNoPadrao}-assunto${revisaoNoPadrao}`;
       }
 
     } else if (padrao === 'P7') {
-      // PRJ-AAAA-[NNN]-FASE-TIPO-DISC-assunto-Rnn
+      // PRJ-AAAA-[NNNN]-FASE-TIPO-DISC-assunto-Rnn
       const anoPrj = elCodAno && anoValido(elCodAno.value) ? elCodAno.value.trim() : '';
       const codigoProjetoInformado = Boolean(elCodSeq && elCodSeq.value.trim());
-      const seqPrj = codigoProjetoInformado && /^\d{1,3}$/.test(elCodSeq.value.trim())
-        ? zeroEsquerda(elCodSeq.value, 3)
+      const seqPrj = codigoProjetoInformado && /^\d{1,4}$/.test(elCodSeq.value.trim())
+        ? zeroEsquerda(elCodSeq.value, 4)
         : '';
       const fase = (elFase && elFase.value) ? elFase.value : 'EPR';
       const tipoPrj = meta.tipoPrj || 'PRA';
@@ -868,7 +873,7 @@ document.addEventListener('DOMContentLoaded', () => {
         temErroObrigatorio = true;
       }
       if (codigoProjetoInformado && !seqPrj) {
-        avisos.push('O código do projeto deve conter de 1 a 3 dígitos.');
+        avisos.push('O código do projeto deve conter de 1 a 4 dígitos.');
         temErroObrigatorio = true;
       }
       if (!r) {
@@ -881,7 +886,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (seqPrj) partes.push(seqPrj);
         partes.push(fase, tipoPrj, disc, `${assuntoTexto}-R${r}`);
       }
-      if (elPadrao) elPadrao.textContent = 'PRJ-AAAA-[NNN]-FASE-TIPO-DISC-assunto-Rnn';
+      if (elPadrao) elPadrao.textContent = 'PRJ-AAAA-[NNNN]-FASE-TIPO-DISC-assunto-Rnn';
 
     } else if (padrao === 'P8') {
       // MOD-TIPO-assunto-Vnn
